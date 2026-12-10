@@ -1,13 +1,25 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   FiArrowUpRight as ArrowUpRight,
   FiDownload as Download,
+  FiX as Close,
 } from "react-icons/fi";
 import { Eyebrow, WordReveal } from "../anim";
 
 const EASE = [0.16, 1, 0.3, 1];
+const CV_PATH = "/cv/Badmus-Usman.pdf";
 
 export default function About() {
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const previewDialog = useRef(null);
+
+  useEffect(() => {
+    if (isPreviewOpen && previewDialog.current && !previewDialog.current.open) {
+      previewDialog.current.showModal();
+    }
+  }, [isPreviewOpen]);
+
   return (
     <section
       id="about"
@@ -76,8 +88,19 @@ export default function About() {
               />
             </a>
             <div className="h-3" />
+            <button
+              type="button"
+              onClick={() => setIsPreviewOpen(true)}
+              className="group inline-flex w-fit items-center gap-3"
+            >
+              <span className="link-label">Preview CV</span>
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </button>
             <a
-              href="/cv/Badmus-Usman.pdf"
+              href={CV_PATH}
               download="Badmus-Usman.pdf"
               className="group inline-flex w-fit items-center gap-3"
             >
@@ -90,6 +113,57 @@ export default function About() {
           </motion.div>
         </div>
       </div>
+      {isPreviewOpen && (
+        <dialog
+          ref={previewDialog}
+          aria-labelledby="cv-preview-title"
+          onClose={() => setIsPreviewOpen(false)}
+          className="fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none border-0 bg-transparent p-0 text-off-white backdrop:bg-black/75"
+        >
+          <div
+            className="flex h-full w-full items-center justify-center p-2 sm:p-6"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                previewDialog.current?.close();
+              }
+            }}
+          >
+            <div className="flex h-[min(92dvh,900px)] w-full max-w-[1100px] flex-col overflow-hidden bg-[#171717] shadow-2xl">
+              <div className="flex min-h-16 items-center justify-between gap-4 border-b border-white/10 px-4 sm:px-6">
+                <h2
+                  id="cv-preview-title"
+                  className="text-sm font-semibold tracking-[0.12em] uppercase"
+                >
+                  CV Preview
+                </h2>
+                <div className="flex items-center gap-4">
+                  <a
+                    href={CV_PATH}
+                    download="Badmus-Usman.pdf"
+                    className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase transition-colors hover:text-white/70"
+                  >
+                    Download
+                    <Download size={15} />
+                  </a>
+                  <button
+                    type="button"
+                    aria-label="Close CV preview"
+                    onClick={() => previewDialog.current?.close()}
+                    className="grid h-10 w-10 place-items-center transition-colors hover:bg-white/10"
+                  >
+                    <Close size={20} />
+                  </button>
+                </div>
+              </div>
+              <iframe
+                src={`${CV_PATH}#toolbar=1&navpanes=0`}
+                title="Badmus Usman CV"
+                className="min-h-0 flex-1 bg-white"
+              />
+            </div>
+          </div>
+        </dialog>
+      )}
     </section>
   );
 }

@@ -62,8 +62,8 @@ export default function Experience() {
             <div key={job.num}>
               <motion.div
                 className="relative flex items-start overflow-visible py-[clamp(24px,3.5vw,44px)] gap-[clamp(16px,3vw,40px)] max-lg:flex-col max-lg:gap-3"
-                initial={{ opacity: 0, x: -80 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 1, delay: i * 0.1, ease: EASE }}
               >
@@ -89,8 +89,8 @@ export default function Experience() {
                   </div>
                   <motion.ul
                     className="w-full max-w-[440px] space-y-2 text-[0.875rem] leading-[1.7] text-[#666]"
-                    initial={{ opacity: 0, x: 60 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.9, delay: 0.2 + i * 0.1, ease: EASE }}
                   >

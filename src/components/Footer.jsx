@@ -65,7 +65,7 @@ export default function Footer() {
             <a
               href="mailto:badmususman50@gmail.com"
               aria-label="Available for work — send an email"
-              className="relative grid h-[108px] w-[108px] place-items-center rounded-full"
+              className="relative grid h-[108px] w-[108px] place-items-center overflow-hidden rounded-full"
             >
               <motion.svg
                 viewBox="0 0 100 100"

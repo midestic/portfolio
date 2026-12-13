@@ -1,9 +1,18 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { FiArrowUpRight as ArrowUpRight, FiX as Close } from "react-icons/fi";
 import { Eyebrow } from "../anim";
 
 const EASE = [0.16, 1, 0.3, 1];
+const SIRAJAL_HUDA_DEMO_URL = "https://sirajal-huda-demo.example.com";
+const SIRAJAL_HUDA_SCREENSHOTS = [
+  { src: "/images/screenshots/01.png", alt: "Sirajal-Huda home screen" },
+  { src: "/images/screenshots/02.png", alt: "Sirajal-Huda reciter profile" },
+  { src: "/images/screenshots/03.png", alt: "Sirajal-Huda playback settings" },
+  { src: "/images/screenshots/04.png", alt: "Sirajal-Huda Quran recitation" },
+  { src: "/images/screenshots/05.png", alt: "Sirajal-Huda sign-up screen" },
+];
 
 const PROJECTS = [
   {
@@ -95,6 +104,145 @@ const PROJECTS = [
     letter: "M",
   },
 ];
+
+function SirajalHudaShowcase() {
+  const [selectedScreenshot, setSelectedScreenshot] = useState(null);
+  const screenshotDialog = useRef(null);
+
+  useEffect(() => {
+    if (
+      selectedScreenshot &&
+      screenshotDialog.current &&
+      !screenshotDialog.current.open
+    ) {
+      screenshotDialog.current.showModal();
+    }
+  }, [selectedScreenshot]);
+
+  return (
+    <motion.article
+      className="mb-[clamp(40px,7vw,100px)] overflow-hidden rounded-3xl border border-white/10 bg-[#151515]"
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.9, ease: EASE }}
+    >
+      <div className="grid items-center gap-10 px-[clamp(24px,5vw,72px)] py-[clamp(32px,5vw,72px)] lg:grid-cols-[1fr_auto] lg:gap-16">
+        <div className="max-w-[600px]">
+          <Eyebrow className="mb-6 text-rust" lineClass="bg-rust">
+            Featured Mobile App
+          </Eyebrow>
+          <h3 className="mb-5 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-off-white">
+            Sirajal-Huda
+          </h3>
+          <p className="max-w-[500px] text-[clamp(0.95rem,1.3vw,1.125rem)] leading-[1.8] text-[#aaa]">
+            A Quran recitation and Islamic lectures app, bringing reciters,
+            surahs, and inspiring talks together in one listening experience.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-2">
+            {["Qur'an recitations", "Islamic lectures", "Mobile app"].map(
+              (feature) => (
+                <span
+                  key={feature}
+                  className="rounded-full border border-white/15 px-3 py-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-[#bbb]"
+                >
+                  {feature}
+                </span>
+              ),
+            )}
+          </div>
+          <a
+            href={SIRAJAL_HUDA_DEMO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-off-white px-6 text-xs font-semibold tracking-[0.1em] text-black uppercase transition-colors hover:bg-white"
+          >
+            Try it live
+            <ArrowUpRight
+              size={17}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+          <p className="mt-3 text-xs text-[#777]">
+            Live demo link placeholder — replace with your app URL.
+          </p>
+        </div>
+
+        <div className="flex justify-center">
+          <div className="relative aspect-[9/19] h-[min(72vh,620px)] w-auto max-w-[78vw] rounded-[2.8rem] border border-[#777] bg-[#080808] p-[7px] shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
+            <div className="h-full overflow-hidden rounded-[2.3rem] bg-black">
+              <video
+                className="h-full w-full object-contain"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="Sirajal-Huda app preview"
+              >
+                <source src="/videos/demo1.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 px-[clamp(24px,5vw,72px)] py-7">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <p className="eyebrow text-[#aaa]">App screens</p>
+          <p className="font-mono text-[0.625rem] tracking-[0.08em] text-[#666] uppercase">
+            Select to view
+          </p>
+        </div>
+        <div className="scrollbar-hide flex gap-3 overflow-x-auto pb-2">
+          {SIRAJAL_HUDA_SCREENSHOTS.map((screenshot) => (
+            <button
+              key={screenshot.src}
+              type="button"
+              onClick={() => setSelectedScreenshot(screenshot)}
+              aria-label={`View ${screenshot.alt}`}
+              className="group w-[clamp(92px,13vw,150px)] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#222] transition-transform hover:-translate-y-1 hover:border-white/40"
+            >
+              <img
+                src={screenshot.src}
+                alt=""
+                loading="lazy"
+                className="aspect-[9/16] w-full object-cover object-top"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <dialog
+        ref={screenshotDialog}
+        aria-label="Sirajal-Huda app screen"
+        onClose={() => setSelectedScreenshot(null)}
+        className="fixed inset-0 m-auto max-h-[92dvh] max-w-[min(92vw,900px)] border-0 bg-[#151515] p-3 text-off-white shadow-2xl backdrop:bg-black/80 sm:p-5"
+      >
+        {selectedScreenshot && (
+          <div className="flex max-h-[88dvh] flex-col items-center gap-3">
+            <div className="flex w-full items-center justify-between gap-4">
+              <p className="text-sm">{selectedScreenshot.alt}</p>
+              <button
+                type="button"
+                aria-label="Close screenshot preview"
+                onClick={() => screenshotDialog.current?.close()}
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors hover:bg-white/10"
+              >
+                <Close size={20} />
+              </button>
+            </div>
+            <img
+              src={selectedScreenshot.src}
+              alt={selectedScreenshot.alt}
+              className="max-h-[calc(88dvh-56px)] max-w-full object-contain"
+            />
+          </div>
+        )}
+      </dialog>
+    </motion.article>
+  );
+}
 
 function ProjectCard({ project, index }) {
   const cardRef = useRef(null);
@@ -238,6 +386,8 @@ export default function Projects() {
             </span>
           </a>
         </motion.div>
+
+        <SirajalHudaShowcase />
 
         <div className="grid grid-cols-2 gap-x-[clamp(16px,2.5vw,32px)] gap-y-[clamp(32px,5vw,64px)] max-lg:grid-cols-1">
           {PROJECTS.map((project, i) => (

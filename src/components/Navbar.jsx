@@ -129,8 +129,8 @@ export default function Navbar() {
                 {LINKS.map((link, i) => (
                   <motion.div
                     key={link.label}
-                    initial={{ opacity: 0, x: -60 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{
                       duration: 0.7,
                       delay: 0.35 + i * 0.08,
@@ -187,8 +187,8 @@ export default function Navbar() {
 
             <motion.div
               className="hidden w-[320px] border-l border-[#222] px-10 lg:flex lg:flex-col lg:justify-end lg:pb-[clamp(48px,8vw,100px)]"
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.7,
                 delay: 0.5,

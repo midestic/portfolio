@@ -39,7 +39,6 @@
   body {
     color: var(--color-black);
     background: #dfdfdf;
-    overflow-x: hidden !important;
     font-family: var(--font-sans);
   }
 

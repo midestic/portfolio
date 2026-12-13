@@ -5,13 +5,51 @@ import { FiArrowUpRight as ArrowUpRight, FiX as Close } from "react-icons/fi";
 import { Eyebrow } from "../anim";
 
 const EASE = [0.16, 1, 0.3, 1];
-const SIRAJAL_HUDA_DEMO_URL = "https://sirajal-huda-demo.example.com";
-const SIRAJAL_HUDA_SCREENSHOTS = [
-  { src: "/images/screenshots/01.png", alt: "Sirajal-Huda home screen" },
-  { src: "/images/screenshots/02.png", alt: "Sirajal-Huda reciter profile" },
-  { src: "/images/screenshots/03.png", alt: "Sirajal-Huda playback settings" },
-  { src: "/images/screenshots/04.png", alt: "Sirajal-Huda Quran recitation" },
-  { src: "/images/screenshots/05.png", alt: "Sirajal-Huda sign-up screen" },
+const MOBILE_APP_SHOWCASES = [
+  {
+    id: "sirajal-huda",
+    name: "Sirajal-Huda",
+    description:
+      "A Quran recitation and Islamic lectures app, bringing reciters, surahs, and inspiring talks together in one listening experience.",
+    features: ["Qur'an recitations", "Islamic lectures", "Mobile app"],
+    demoUrl: "https://sirajal-huda-demo.example.com",
+    videoSrc: "/videos/demo1.mp4",
+    screenshots: [
+      { src: "/images/screenshots/01.png", alt: "Sirajal-Huda home screen" },
+      {
+        src: "/images/screenshots/02.png",
+        alt: "Sirajal-Huda reciter profile",
+      },
+      {
+        src: "/images/screenshots/03.png",
+        alt: "Sirajal-Huda playback settings",
+      },
+      {
+        src: "/images/screenshots/04.png",
+        alt: "Sirajal-Huda Quran recitation",
+      },
+      { src: "/images/screenshots/05.png", alt: "Sirajal-Huda sign-up screen" },
+    ],
+  },
+  {
+    id: "astra",
+    name: "Astra Driver & Rider App",
+    description:
+      "A ride-hailing app experience for riders and drivers, with trip updates, ride history, driver tools, and navigation.",
+    features: ["Rider experience", "Driver tools", "Trip navigation"],
+    demoUrl: "https://astra-demo.example.com",
+    videoSrc: "/videos/astra-demo.mp4",
+    screenshots: [
+      {
+        src: "/images/astra/01.png",
+        alt: "Astra trip status and pickup verification",
+      },
+      { src: "/images/astra/02.png", alt: "Astra ride history" },
+      { src: "/images/astra/03.png", alt: "Astra driver dashboard" },
+      { src: "/images/astra/04.png", alt: "Astra turn-by-turn navigation" },
+      // { src: "/images/astra/05.png", alt: "Astra app review screen" },
+    ],
+  },
 ];
 
 const PROJECTS = [
@@ -105,9 +143,11 @@ const PROJECTS = [
   },
 ];
 
-function SirajalHudaShowcase() {
+function MobileAppShowcase({ app }) {
   const [selectedScreenshot, setSelectedScreenshot] = useState(null);
+  const [isAvailabilityOpen, setIsAvailabilityOpen] = useState(false);
   const screenshotDialog = useRef(null);
+  const availabilityDialog = useRef(null);
 
   useEffect(() => {
     if (
@@ -118,6 +158,16 @@ function SirajalHudaShowcase() {
       screenshotDialog.current.showModal();
     }
   }, [selectedScreenshot]);
+
+  useEffect(() => {
+    if (
+      isAvailabilityOpen &&
+      availabilityDialog.current &&
+      !availabilityDialog.current.open
+    ) {
+      availabilityDialog.current.showModal();
+    }
+  }, [isAvailabilityOpen]);
 
   return (
     <motion.article
@@ -133,28 +183,24 @@ function SirajalHudaShowcase() {
             Featured Mobile App
           </Eyebrow>
           <h3 className="mb-5 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-off-white">
-            Sirajal-Huda
+            {app.name}
           </h3>
           <p className="max-w-[500px] text-[clamp(0.95rem,1.3vw,1.125rem)] leading-[1.8] text-[#aaa]">
-            A Quran recitation and Islamic lectures app, bringing reciters,
-            surahs, and inspiring talks together in one listening experience.
+            {app.description}
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
-            {["Qur'an recitations", "Islamic lectures", "Mobile app"].map(
-              (feature) => (
-                <span
-                  key={feature}
-                  className="rounded-full border border-white/15 px-3 py-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-[#bbb]"
-                >
-                  {feature}
-                </span>
-              ),
-            )}
+            {app.features.map((feature) => (
+              <span
+                key={feature}
+                className="rounded-full border border-white/15 px-3 py-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-[#bbb]"
+              >
+                {feature}
+              </span>
+            ))}
           </div>
-          <a
-            href={SIRAJAL_HUDA_DEMO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => setIsAvailabilityOpen(true)}
             className="group mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-off-white px-6 text-xs font-semibold tracking-[0.1em] text-black uppercase transition-colors hover:bg-white"
           >
             Try it live
@@ -162,10 +208,7 @@ function SirajalHudaShowcase() {
               size={17}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
-          </a>
-          <p className="mt-3 text-xs text-[#777]">
-            Live demo link placeholder — replace with your app URL.
-          </p>
+          </button>
         </div>
 
         <div className="flex justify-center">
@@ -176,9 +219,9 @@ function SirajalHudaShowcase() {
                 controls
                 playsInline
                 preload="metadata"
-                aria-label="Sirajal-Huda app preview"
+                aria-label={`${app.name} video preview`}
               >
-                <source src="/videos/demo1.mp4" type="video/mp4" />
+                <source src={app.videoSrc} type="video/mp4" />
                 Your browser does not support embedded video.
               </video>
             </div>
@@ -194,7 +237,7 @@ function SirajalHudaShowcase() {
           </p>
         </div>
         <div className="scrollbar-hide flex gap-3 overflow-x-auto pb-2">
-          {SIRAJAL_HUDA_SCREENSHOTS.map((screenshot) => (
+          {app.screenshots.map((screenshot) => (
             <button
               key={screenshot.src}
               type="button"
@@ -215,7 +258,7 @@ function SirajalHudaShowcase() {
 
       <dialog
         ref={screenshotDialog}
-        aria-label="Sirajal-Huda app screen"
+        aria-label={`${app.name} screen preview`}
         onClose={() => setSelectedScreenshot(null)}
         className="fixed inset-0 m-auto max-h-[92dvh] max-w-[min(92vw,900px)] border-0 bg-[#151515] p-3 text-off-white shadow-2xl backdrop:bg-black/80 sm:p-5"
       >
@@ -240,9 +283,70 @@ function SirajalHudaShowcase() {
           </div>
         )}
       </dialog>
+
+      {isAvailabilityOpen && (
+        <dialog
+          ref={availabilityDialog}
+          aria-labelledby={`${app.id}-availability-title`}
+          onClose={() => setIsAvailabilityOpen(false)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              availabilityDialog.current?.close();
+            }
+          }}
+          className="fixed inset-0 m-0 flex h-dvh w-screen max-h-none max-w-none items-center justify-center border-0 bg-transparent p-4 text-off-white backdrop:bg-black/75"
+        >
+          <div className="relative w-full max-w-[480px] rounded-2xl border border-white/10 bg-[#171717] p-6 shadow-2xl sm:p-8">
+            <button
+              type="button"
+              aria-label="Close availability message"
+              onClick={() => availabilityDialog.current?.close()}
+              className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-white/10"
+            >
+              <Close size={20} />
+            </button>
+            <Eyebrow className="mb-6 pr-10 text-rust" lineClass="bg-rust">
+              Coming Soon
+            </Eyebrow>
+            <h2
+              id={`${app.id}-availability-title`}
+              className="mb-4 pr-8 text-2xl font-semibold text-off-white"
+            >
+              {app.name}
+            </h2>
+            <p className="leading-relaxed text-[#aaa]">
+              This app is currently under review on the Google Play Store and
+              Apple App Store. Please check back soon.
+            </p>
+            <button
+              type="button"
+              onClick={() => availabilityDialog.current?.close()}
+              className="mt-7 min-h-11 rounded-full border border-white/20 px-5 text-xs font-semibold tracking-[0.1em] text-off-white uppercase transition-colors hover:bg-white/10"
+            >
+              Got it
+            </button>
+          </div>
+        </dialog>
+      )}
     </motion.article>
   );
 }
+
+MobileAppShowcase.propTypes = {
+  app: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    features: PropTypes.arrayOf(PropTypes.string).isRequired,
+    id: PropTypes.string.isRequired,
+    videoSrc: PropTypes.string.isRequired,
+    screenshots: PropTypes.arrayOf(
+      PropTypes.shape({
+        src: PropTypes.string.isRequired,
+        alt: PropTypes.string.isRequired,
+      }),
+    ).isRequired,
+  }).isRequired,
+};
 
 function ProjectCard({ project, index }) {
   const cardRef = useRef(null);
@@ -387,7 +491,9 @@ export default function Projects() {
           </a>
         </motion.div>
 
-        <SirajalHudaShowcase />
+        {MOBILE_APP_SHOWCASES.map((app) => (
+          <MobileAppShowcase key={app.id} app={app} />
+        ))}
 
         <div className="grid grid-cols-2 gap-x-[clamp(16px,2.5vw,32px)] gap-y-[clamp(32px,5vw,64px)] max-lg:grid-cols-1">
           {PROJECTS.map((project, i) => (

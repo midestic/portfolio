@@ -111,7 +111,8 @@
   .project-img-5::before,
   .project-img-6::before,
   .project-img-7::before,
-  .project-img-8::before {
+  .project-img-8::before,
+  .project-img-9::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -147,6 +148,10 @@
 
   .project-img-8::before {
     background: linear-gradient(145deg, #11120f, #28352b, #586246);
+  }
+
+  .project-img-9::before {
+    background: linear-gradient(145deg, #21145c, #4732a8, #1765a8);
   }
 
   .scrollbar-hide {

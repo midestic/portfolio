@@ -64,39 +64,7 @@ const PROJECTS = [
     img: "project-img-1",
     letter: "F",
   },
-  {
-    name: "Pharmmar",
-    year: "2025 — Present",
-    category: "Marketplace",
-    stack: "Buyer workflows",
-    description:
-      "A pharmaceutical marketplace that streamlines product discovery and purchasing for buyers.",
-    href: "https://pharmmar-customers.on.helicarrier.xyz/",
-    img: "project-img-2",
-    letter: "P",
-  },
-  {
-    name: "LASBCA",
-    year: "2026 — Present",
-    category: "Civic tech",
-    stack: "Field workflows",
-    description:
-      "A civic-tech platform built to support LASBCA field operations and workflows.",
-    href: "https://lasbca-ms.netlify.app/",
-    img: "project-img-3",
-    letter: "L",
-  },
-  {
-    name: "Wedding RSVP Platform",
-    year: "2026",
-    category: "Events",
-    stack: "Guest management",
-    description:
-      "A wedding RSVP experience for inviting guests and keeping attendance details organized.",
-    href: "https://ola-dotun-2026.netlify.app/",
-    img: "project-img-4",
-    letter: "W",
-  },
+
   {
     name: "IGW App",
     year: "2025 — 2026",
@@ -108,6 +76,19 @@ const PROJECTS = [
     img: "project-img-5",
     letter: "I",
   },
+
+  {
+    name: "Dev-Market",
+    year: "2026 — Present",
+    category: "Talent marketplace",
+    stack: "Talent dashboard · In development",
+    description:
+      "Connect with pre-vetted developers, designers, and product managers. Build your portfolio or find the right talent for your next project. The talent dashboard is available now, with more features in development.",
+    href: "https://devmarket101.netlify.app/",
+    img: "project-img-9",
+    letter: "D",
+  },
+
   {
     name: "Mahjeq",
     year: "2025 — 2026",
@@ -115,21 +96,56 @@ const PROJECTS = [
     stack: "Paystack · 35% lift",
     description:
       "An online restaurant ordering platform with payments, order tracking, and operational tools.",
-    href: "https://mahjeqfoods.com/",
+    href: "https://mahjeq.netlify.app/",
     img: "project-img-6",
     letter: "M",
   },
+  // {
+  //   name: "Pharmmar",
+  //   year: "2025 — Present",
+  //   category: "Marketplace",
+  //   stack: "Buyer workflows",
+  //   description:
+  //     "A pharmaceutical marketplace that streamlines product discovery and purchasing for buyers.",
+  //   href: "https://pharmmar-customers.on.helicarrier.xyz/",
+  //   img: "project-img-2",
+  //   letter: "P",
+  // },
   {
-    name: "Pharmmar Waitlist",
-    year: "2025",
-    category: "SaaS",
-    stack: "Lead generation",
+    name: "LASBCA",
+    year: "2026 — Present",
+    category: "Civic tech",
+    stack: "Field workflows",
     description:
-      "A product landing page and waitlist to introduce Pharmmar and collect early-access sign-ups.",
-    href: "https://pharmmar.com/",
-    img: "project-img-7",
-    letter: "P",
+      "A civic-tech platform built to support LASBCA field operations and workflows.",
+    href: "https://lasbca-ms.netlify.app/",
+    img: "project-img-3",
+    letter: "L",
   },
+
+  {
+    name: "Wedding RSVP Platform",
+    year: "2026",
+    category: "Events",
+    stack: "Guest management",
+    description:
+      "A wedding RSVP experience for inviting guests and keeping attendance details organized.",
+    href: "https://ola-dotun-2026.netlify.app/",
+    img: "project-img-4",
+    letter: "W",
+  },
+
+  // {
+  //   name: "Pharmmar Waitlist",
+  //   year: "2025",
+  //   category: "SaaS",
+  //   stack: "Lead generation",
+  //   description:
+  //     "A product landing page and waitlist to introduce Pharmmar and collect early-access sign-ups.",
+  //   href: "https://pharmmar.com/",
+  //   img: "project-img-7",
+  //   letter: "P",
+  // },
   {
     name: "Midestic RN Library",
     year: "2026 — Present",

@@ -60,7 +60,7 @@ const PROJECTS = [
     stack: "Secure payments",
     description:
       "A fintech platform for digital payments, group savings, peer-to-peer transfers, and secure payouts.",
-    href: "https://flospay.com/",
+    href: "https://main.d14hf5ketllsoq.amplifyapp.com/",
     img: "project-img-1",
     letter: "F",
   },

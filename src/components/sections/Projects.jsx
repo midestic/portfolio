@@ -90,6 +90,18 @@ const PROJECTS = [
   },
 
   {
+    name: "WhatsAppOS",
+    year: "2026 — Present",
+    category: "Commerce",
+    stack: "WhatsApp commerce · Paystack",
+    description:
+      "A mobile-first sales platform that helps WhatsApp and Instagram vendors manage orders, invoices, payments, and customer follow-ups.",
+    href: "https://whatscommerce.netlify.app/",
+    img: "project-img-10",
+    letter: "W",
+  },
+
+  {
     name: "Mahjeq",
     year: "2025 — 2026",
     category: "Food tech",
